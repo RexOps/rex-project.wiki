@@ -83,6 +83,6 @@ After the project is loaded you can query the _Project_ object for the applicati
 my $application = $project->application;
 ```
 
-If you need to deploy an application type which isn't supported yet, you can just create your own _application_ and _instance_ object. Usually you need to overwrite the `get_instances` in your custom _application_ class and in your custom _instance_ class you need to overwrite the `deploy_app`, `start`, `stop` and `restart` methods. Sometimes you also need to overwrite the `configure_app` method if you need to do special configurations.
+If you need to deploy an application type which isn't supported yet, you can just create your own _application_ and _instance_ object. Usually you need to overwrite the `get_instances` and `get_deployable_instance` method in your custom _application_ class and in your custom _instance_ class you need to overwrite the `deploy_app`, `start`, `stop` and `restart` methods. Sometimes you also need to overwrite the `configure_app` method if you need to do special configurations.
 
 The classes all uses _Moose_ for class generation. So you can also use the `before`, `after` and `around` modifiers. Be aware that you don't load the _Rex_ or _Rex::Commands_ module directly into your Moose class because there are conflicting function exports. If you need to call functions from Rex::Commands you can do a `require Rex::Commands;` and call the Rex::Commands functions via its namespace for example: `Rex::Commands::connection()->server`.
