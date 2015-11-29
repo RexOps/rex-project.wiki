@@ -28,11 +28,10 @@ The _Rexfile_.
 ```perl
 use Rex -feature => ['1.3'];
 
-use HW::Inventory::Query;    # some custom cmdb to load servers
 use Project;
 use Application::Tomcat;
 
-group servers => HW::Inventory::Query->get_server(project => "myproject", environment => "dev");
+group servers => "myserver-[01..10]";
 
 task "rollout", group => "servers", sub {
   my $project     = Project->new;
