@@ -28,6 +28,7 @@ The _Rexfile_.
 ```perl
 use Rex -feature => ['1.3'];
 
+use HW::Inventory::Query;    # some custom cmdb to load servers
 use Project;
 use Application::Tomcat;
 
