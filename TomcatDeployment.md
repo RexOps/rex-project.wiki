@@ -2,6 +2,10 @@
 
 To deploy an application into a Tomcat container you need to do the following steps.
 
+## Installing Tomcat
+
+To test the deployment you can just download the current tomcat binary from the tomcat webpage and extract it into a folder: _/srv/{some_project_name}/tomcat/instance01_. After this you have to edit the file _conf/tomcat-users.xml_ and add a user which is allowed to connect to tomcat manager and do deployments.
+
 ## Create a directory and adding a Rexfile and a meta.yml file.
 
 The _meta.yml_ file.
