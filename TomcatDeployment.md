@@ -46,7 +46,9 @@ task "rollout", group => "servers", sub {
   my $application = $project->application;
   my $instance    = $application->get_deployable_instance;
 
-  $instance->configure_app("conf" => "myapp");   # upload local 'conf' to remote 'conf/myapp' folder of the tomcat instance
+  $instance->configure_app("conf" => "myapp");   # upload local 'conf' to 
+                                                 # remote 'conf/myapp' folder of 
+                                                 # the tomcat instance
   $instance->deploy_app("myapp.war" => "/myapp");
   $instance->restart;
 };
