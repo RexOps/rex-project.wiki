@@ -31,6 +31,8 @@ use Rex -feature => ['1.3'];
 use Project;
 use Application::Tomcat;
 
+group servers => HW::Inventory::Query->get_server(project => "myproject", environment => "dev");
+
 task "rollout", group => "servers", sub {
   my $project     = Project->new;
   my $application = $project->application;
@@ -56,6 +58,19 @@ task "rollout", group => "servers", sub {
   $instance->deploy_app("myapp.war" => "/myapp");
   $instance->restart;
 };
+```
+## Running the deployment
+
+To run the deployment you first need to resolve the dependencies:
+
+```
+rexify --resolve-deps
+```
+
+This will download every module mentioned in _Require_ and _PerlRequire_. After this you can just call the _rollout_ task.
+
+```
+rex rollout
 ```
 
 # How does it work?
